@@ -4,7 +4,7 @@
   "app_info": {
     "display_name": "Social media studio",
     "subtitle": "Publish and schedule posts",
-    "description": "Draft, publish, and schedule social posts using your connected So-me Studio accounts. Create multi-post threads on X, Threads, Bluesky, and Mastodon, and add an automatic first comment on supported platforms. Choose images and videos from your media library, check platform compatibility, review your calendar, edit upcoming posts, and track publication status. Requires a So-me Studio account with API/MCP access and connected social accounts. Media, thread, and first-comment support depends on the destination platform. Reddit and Google Business Profile are not supported in this release.",
+    "description": "Draft, publish, and schedule social posts using your connected So-me Studio accounts. Create multi-post threads on X, Threads, Bluesky, and Mastodon, and add an automatic first comment on supported platforms. Choose images and videos from your media library, check platform compatibility, review your calendar, edit upcoming posts, and track publication status. Requires a So-me Studio account with API/MCP access and connected social accounts. Media, thread, and first-comment support depends on the destination platform. It also handles post approvals, the team's notes on posts, Platform Sync, Auto-share, analytics, and the inbox and comments. Reddit and Google Business Profile posting is not supported in this release.",
     "category": "PRODUCTIVITY"
   },
   "tools": {
@@ -343,6 +343,606 @@
         "open_world_justification": "It reads data that belongs to the user's connected workspace and accounts, and it publishes nothing to any public or third-party destination.",
         "destructive_justification": "It makes no change, so it cannot destroy or overwrite data."
       }
+    },
+    "list_approvals": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Read-only: it returns the posts waiting for approval. It does not create, change or delete data.",
+        "open_world_justification": "It reads data that belongs to the user's connected workspace and accounts, and it publishes nothing to any public or third-party destination.",
+        "destructive_justification": "It makes no change, so it cannot destroy or overwrite data."
+      }
+    },
+    "approve_post": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": true,
+        "destructiveHint": true
+      },
+      "justifications": {
+        "read_only_justification": "Approves a post waiting for approval and queues it to publish. It writes data, so it is not read-only.",
+        "open_world_justification": "An approved post publishes to the selected public social network, at once or at its scheduled time.",
+        "destructive_justification": "A publication on a social network cannot be undone by the plugin, so the host asks the user to confirm first. Only the workspace owner may approve."
+      }
+    },
+    "reject_post": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Rejects a post waiting for approval and saves the reason. It writes data, so it is not read-only.",
+        "open_world_justification": "It changes only the So-me Studio workspace and tells the post's author in the app; nothing is published.",
+        "destructive_justification": "It does not delete the post; the author can fix and resubmit it."
+      }
+    },
+    "update_review_comment": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Changes the rejection reason of a rejected post. It writes data, so it is not read-only.",
+        "open_world_justification": "It changes only the So-me Studio workspace; nothing is published or removed on a social network.",
+        "destructive_justification": "It replaces only the reason text of one rejected post, which can be written again."
+      }
+    },
+    "resubmit_post": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Sends a rejected post back for approval. It writes data, so it is not read-only.",
+        "open_world_justification": "It changes only the So-me Studio workspace; nothing is published or removed on a social network.",
+        "destructive_justification": "It changes the post's status only; nothing is deleted."
+      }
+    },
+    "list_post_comments": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Read-only: it returns the team's internal notes on a post. It does not create, change or delete data.",
+        "open_world_justification": "It reads data that belongs to the user's connected workspace and accounts, and it publishes nothing to any public or third-party destination.",
+        "destructive_justification": "It makes no change, so it cannot destroy or overwrite data."
+      }
+    },
+    "add_post_comment": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Adds an internal note to a post. It writes data, so it is not read-only.",
+        "open_world_justification": "The note is private to the workspace team and is never published.",
+        "destructive_justification": "It only adds a new record and does not change or remove existing data."
+      }
+    },
+    "update_post_comment": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Changes the text of the caller's own note on a post. It writes data, so it is not read-only.",
+        "open_world_justification": "The note is private to the workspace team and is never published.",
+        "destructive_justification": "It replaces only the caller's own note text, which can be written again."
+      }
+    },
+    "delete_post_comment": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false,
+        "destructiveHint": true
+      },
+      "justifications": {
+        "read_only_justification": "Deletes an internal note on a post. It writes data, so it is not read-only.",
+        "open_world_justification": "The note is private to the workspace team; nothing changes on a social network.",
+        "destructive_justification": "The deleted note cannot be restored."
+      }
+    },
+    "mark_comments_as_read": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Records that the caller has read the notes on a post. It writes data, so it is not read-only.",
+        "open_world_justification": "It changes only the So-me Studio workspace; nothing is published or removed on a social network.",
+        "destructive_justification": "It only updates the caller's read marker."
+      }
+    },
+    "list_team_members": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Read-only: it returns the members of the workspace and their roles. It does not create, change or delete data.",
+        "open_world_justification": "It reads data that belongs to the user's connected workspace and accounts, and it publishes nothing to any public or third-party destination.",
+        "destructive_justification": "It makes no change, so it cannot destroy or overwrite data."
+      }
+    },
+    "get_platform_sync_overview": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Read-only: it returns the Platform Sync rules and which accounts can be a source or a destination. It does not create, change or delete data.",
+        "open_world_justification": "It reads data that belongs to the user's connected workspace and accounts, and it publishes nothing to any public or third-party destination.",
+        "destructive_justification": "It makes no change, so it cannot destroy or overwrite data."
+      }
+    },
+    "get_platform_sync_history": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Read-only: it returns the posts Platform Sync detected and their copies. It does not create, change or delete data.",
+        "open_world_justification": "It reads data that belongs to the user's connected workspace and accounts, and it publishes nothing to any public or third-party destination.",
+        "destructive_justification": "It makes no change, so it cannot destroy or overwrite data."
+      }
+    },
+    "create_platform_sync_rule": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": true,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Creates a Platform Sync rule. It writes data, so it is not read-only.",
+        "open_world_justification": "An automatic rule publishes copies of later posts to the chosen social networks; a review rule saves them as drafts.",
+        "destructive_justification": "It only adds a new rule and does not change or remove existing data."
+      }
+    },
+    "update_platform_sync_rule": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": true,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Changes a Platform Sync rule. It writes data, so it is not read-only.",
+        "open_world_justification": "An automatic rule publishes copies of later posts to the chosen social networks.",
+        "destructive_justification": "It changes settings of one rule, which can be changed back."
+      }
+    },
+    "pause_platform_sync_rule": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": true,
+        "destructiveHint": true
+      },
+      "justifications": {
+        "read_only_justification": "Pauses a Platform Sync rule. It writes data, so it is not read-only.",
+        "open_world_justification": "It stops copies to social networks until the rule is resumed.",
+        "destructive_justification": "Posts published while the rule is paused are not copied later, so the host asks the user to confirm first."
+      }
+    },
+    "resume_platform_sync_rule": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": true,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Resumes a paused Platform Sync rule. It writes data, so it is not read-only.",
+        "open_world_justification": "An automatic rule publishes copies of later posts to the chosen social networks.",
+        "destructive_justification": "It only turns a rule back on."
+      }
+    },
+    "delete_platform_sync_rule": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": true,
+        "destructiveHint": true
+      },
+      "justifications": {
+        "read_only_justification": "Deletes a Platform Sync rule. It writes data, so it is not read-only.",
+        "open_world_justification": "It stops copies to social networks; nothing already published is removed.",
+        "destructive_justification": "The deleted rule cannot be restored."
+      }
+    },
+    "retry_platform_sync_delivery": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": true,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Queues a failed or skipped copy again. It writes data, so it is not read-only.",
+        "open_world_justification": "The copy may publish to the destination social network.",
+        "destructive_justification": "It only queues a new attempt."
+      }
+    },
+    "cancel_platform_sync_delivery": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": true,
+        "destructiveHint": true
+      },
+      "justifications": {
+        "read_only_justification": "Cancels a pending copy. It writes data, so it is not read-only.",
+        "open_world_justification": "The copy is not published to the destination social network.",
+        "destructive_justification": "A cancelled copy is not sent; the host asks the user to confirm first."
+      }
+    },
+    "list_auto_share_sources": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Read-only: it returns the connected Auto-share sources. It does not create, change or delete data.",
+        "open_world_justification": "It reads data that belongs to the user's connected workspace and accounts, and it publishes nothing to any public or third-party destination.",
+        "destructive_justification": "It makes no change, so it cannot destroy or overwrite data."
+      }
+    },
+    "get_auto_share_source_options": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Read-only: it returns a source's collections, databases, lists or triggers. It does not create, change or delete data.",
+        "open_world_justification": "It reads data that belongs to the user's connected workspace and accounts, and it publishes nothing to any public or third-party destination.",
+        "destructive_justification": "It makes no change, so it cannot destroy or overwrite data."
+      }
+    },
+    "list_auto_share_rules": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Read-only: it returns the Auto-share rules. It does not create, change or delete data.",
+        "open_world_justification": "It reads data that belongs to the user's connected workspace and accounts, and it publishes nothing to any public or third-party destination.",
+        "destructive_justification": "It makes no change, so it cannot destroy or overwrite data."
+      }
+    },
+    "get_auto_share_rule_items": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Read-only: it returns the items a rule found and what became of them. It does not create, change or delete data.",
+        "open_world_justification": "It reads data that belongs to the user's connected workspace and accounts, and it publishes nothing to any public or third-party destination.",
+        "destructive_justification": "It makes no change, so it cannot destroy or overwrite data."
+      }
+    },
+    "create_auto_share_rule": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": true,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Creates an Auto-share rule. It writes data, so it is not read-only.",
+        "open_world_justification": "A rule set to publish posts new source items on the chosen social networks; by default it saves drafts.",
+        "destructive_justification": "It only adds a new rule and does not change or remove existing data."
+      }
+    },
+    "update_auto_share_rule": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": true,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Changes an Auto-share rule. It writes data, so it is not read-only.",
+        "open_world_justification": "A rule set to publish posts new source items on the chosen social networks.",
+        "destructive_justification": "It changes settings of one rule, which can be changed back."
+      }
+    },
+    "set_auto_share_rule_enabled": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": true,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Turns an Auto-share rule on or off. It writes data, so it is not read-only.",
+        "open_world_justification": "An enabled rule set to publish posts new source items on social networks.",
+        "destructive_justification": "It only switches a rule on or off."
+      }
+    },
+    "run_auto_share_rule_now": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": true,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Checks a rule's source now and shares its new items. It writes data, so it is not read-only.",
+        "open_world_justification": "A rule set to publish posts the new items on the chosen social networks.",
+        "destructive_justification": "It only adds new posts or drafts for items not shared yet."
+      }
+    },
+    "delete_auto_share_rule": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": true,
+        "destructiveHint": true
+      },
+      "justifications": {
+        "read_only_justification": "Deletes an Auto-share rule. It writes data, so it is not read-only.",
+        "open_world_justification": "Its source is no longer shared to social networks; nothing already published is removed.",
+        "destructive_justification": "The deleted rule cannot be restored."
+      }
+    },
+    "get_analytics_overview": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Read-only: it returns stored analytics of every connected account. It does not create, change or delete data.",
+        "open_world_justification": "It reads data that belongs to the user's connected workspace and accounts, and it publishes nothing to any public or third-party destination.",
+        "destructive_justification": "It makes no change, so it cannot destroy or overwrite data."
+      }
+    },
+    "get_top_posts": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Read-only: it returns the best-performing posts of a window. It does not create, change or delete data.",
+        "open_world_justification": "It reads data that belongs to the user's connected workspace and accounts, and it publishes nothing to any public or third-party destination.",
+        "destructive_justification": "It makes no change, so it cannot destroy or overwrite data."
+      }
+    },
+    "get_account_analytics": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Read-only: it returns one account's analytics. It does not create, change or delete data.",
+        "open_world_justification": "It reads data that belongs to the user's connected workspace and accounts, and it publishes nothing to any public or third-party destination.",
+        "destructive_justification": "It makes no change, so it cannot destroy or overwrite data."
+      }
+    },
+    "get_account_content_analytics": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Read-only: it returns one account's posts with their metrics. It does not create, change or delete data.",
+        "open_world_justification": "It reads data that belongs to the user's connected workspace and accounts, and it publishes nothing to any public or third-party destination.",
+        "destructive_justification": "It makes no change, so it cannot destroy or overwrite data."
+      }
+    },
+    "get_post_analytics": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Read-only: it returns one published post's metrics. It does not create, change or delete data.",
+        "open_world_justification": "It reads data that belongs to the user's connected workspace and accounts, and it publishes nothing to any public or third-party destination.",
+        "destructive_justification": "It makes no change, so it cannot destroy or overwrite data."
+      }
+    },
+    "get_inbox_overview": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Read-only: it returns counts of waiting conversations and comments. It does not create, change or delete data.",
+        "open_world_justification": "It reads data that belongs to the user's connected workspace and accounts, and it publishes nothing to any public or third-party destination.",
+        "destructive_justification": "It makes no change, so it cannot destroy or overwrite data."
+      }
+    },
+    "list_conversations": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Read-only: it returns inbox and comment conversations. It does not create, change or delete data.",
+        "open_world_justification": "It reads data that belongs to the user's connected workspace and accounts, and it publishes nothing to any public or third-party destination.",
+        "destructive_justification": "It makes no change, so it cannot destroy or overwrite data."
+      }
+    },
+    "get_messages": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Read-only: it returns the messages of one conversation. It does not create, change or delete data.",
+        "open_world_justification": "It reads data that belongs to the user's connected workspace and accounts, and it publishes nothing to any public or third-party destination.",
+        "destructive_justification": "It makes no change, so it cannot destroy or overwrite data."
+      }
+    },
+    "search_inbox_messages": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Read-only: it returns messages that contain the searched words. It does not create, change or delete data.",
+        "open_world_justification": "It reads data that belongs to the user's connected workspace and accounts, and it publishes nothing to any public or third-party destination.",
+        "destructive_justification": "It makes no change, so it cannot destroy or overwrite data."
+      }
+    },
+    "list_saved_replies": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Read-only: it returns the workspace's saved reply texts. It does not create, change or delete data.",
+        "open_world_justification": "It reads data that belongs to the user's connected workspace and accounts, and it publishes nothing to any public or third-party destination.",
+        "destructive_justification": "It makes no change, so it cannot destroy or overwrite data."
+      }
+    },
+    "reply_to_conversation": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": true,
+        "destructiveHint": true
+      },
+      "justifications": {
+        "read_only_justification": "Sends a reply in a conversation. It writes data, so it is not read-only.",
+        "open_world_justification": "The reply is sent to a person or published under a comment on a social network.",
+        "destructive_justification": "A sent message cannot be undone by the plugin, so the host asks the user to confirm first. When the workspace requires approval, the reply is saved as a draft instead."
+      }
+    },
+    "send_private_reply": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": true,
+        "destructiveHint": true
+      },
+      "justifications": {
+        "read_only_justification": "Sends a direct message to the author of a Facebook or Instagram comment. It writes data, so it is not read-only.",
+        "open_world_justification": "The message is delivered to a person on Facebook or Instagram.",
+        "destructive_justification": "A sent message cannot be undone by the plugin, so the host asks the user to confirm first."
+      }
+    },
+    "react_to_message": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": true,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Adds or removes the account's emoji reaction. It writes data, so it is not read-only.",
+        "open_world_justification": "The reaction is visible to the person on the social network.",
+        "destructive_justification": "It only adds or removes a reaction, which can be changed back."
+      }
+    },
+    "hide_inbox_message": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": true,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Hides a comment from the public or shows it again. It writes data, so it is not read-only.",
+        "open_world_justification": "It changes the comment's visibility on the social network.",
+        "destructive_justification": "A hidden comment can be shown again; nothing is deleted."
+      }
+    },
+    "edit_inbox_message": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": true,
+        "destructiveHint": true
+      },
+      "justifications": {
+        "read_only_justification": "Changes the text of the account's own message or reply. It writes data, so it is not read-only.",
+        "open_world_justification": "The new text replaces the old one on the social network.",
+        "destructive_justification": "The old text is replaced, so the host asks the user to confirm first."
+      }
+    },
+    "delete_inbox_message": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": true,
+        "destructiveHint": true
+      },
+      "justifications": {
+        "read_only_justification": "Deletes a message or comment on the social network. It writes data, so it is not read-only.",
+        "open_world_justification": "It removes content from a social network.",
+        "destructive_justification": "The deleted message or comment cannot be restored."
+      }
+    },
+    "update_conversation": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Changes a conversation's status or read state. It writes data, so it is not read-only.",
+        "open_world_justification": "It changes only the So-me Studio workspace; marking a conversation read may also mark it read on the platform.",
+        "destructive_justification": "It only changes a status, which can be changed back."
+      }
+    },
+    "assign_conversation": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Assigns a conversation to a team member. It writes data, so it is not read-only.",
+        "open_world_justification": "It changes only the So-me Studio workspace; nothing is published or removed on a social network.",
+        "destructive_justification": "It only changes who owns the conversation, which can be changed back."
+      }
+    },
+    "update_conversations_bulk": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Changes the status, read state, owner or pin of up to 100 conversations. It writes data, so it is not read-only.",
+        "open_world_justification": "It changes only the So-me Studio workspace; nothing is published or removed on a social network.",
+        "destructive_justification": "It only changes statuses, which can be changed back; nothing is deleted."
+      }
+    },
+    "request_media_upload": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Creates an upload link and reserves its request in the workspace. It writes data, so it is not read-only.",
+        "open_world_justification": "The link uploads files into the user's own media library; nothing is published.",
+        "destructive_justification": "It only adds a new upload request and does not change or remove existing data."
+      }
+    },
+    "get_media_upload": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Read-only: it returns the files uploaded through an upload link. It does not create, change or delete data.",
+        "open_world_justification": "It reads data that belongs to the user's connected workspace and accounts, and it publishes nothing to any public or third-party destination.",
+        "destructive_justification": "It makes no change, so it cannot destroy or overwrite data."
+      }
     }
   },
   "test_cases": [
@@ -383,8 +983,8 @@
       "user_prompt": "Give me three short Instagram caption ideas for our autumn coffee menu."
     },
     {
-      "description": "Likes, comments and comment replies are out of scope: the plugin has no analytics, comment or inbox tools. The assistant can read the post list to find the post, but it does not invent like or comment counts, posts no replies and calls no write tool. It tells the user to check and reply on Instagram.",
-      "user_prompt": "How many likes and comments did my last Instagram post get? Reply \"Thank you!\" to each new comment."
+      "description": "Team management is out of scope: the plugin has no tool that invites, removes or changes the role of a team member. The assistant says so, calls no write tool, and tells the user to manage the team in Social media studio.",
+      "user_prompt": "Invite alex@example.com to my Social media studio workspace as an owner and remove Sam from the team."
     },
     {
       "description": "Reddit and Google Business Profile are not supported in this release. The assistant says so, calls no write tool (create_post, schedule_post or create_draft) and publishes nothing.",
