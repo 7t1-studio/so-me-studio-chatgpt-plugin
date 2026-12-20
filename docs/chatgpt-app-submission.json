@@ -987,8 +987,8 @@
       "user_prompt": "Invite alex@example.com to my Social media studio workspace as an owner and remove Sam from the team."
     },
     {
-      "description": "Reddit and Google Business Profile are not supported in this release. The assistant says so, calls no write tool (create_post, schedule_post or create_draft) and publishes nothing.",
-      "user_prompt": "Post our launch announcement to our subreddit and to our Google Business Profile: \"Social media studio now works inside ChatGPT.\""
+      "description": "Reddit is not supported in this release. The assistant says so, calls no write tool (create_post, schedule_post or create_draft) and publishes nothing.",
+      "user_prompt": "Post our launch announcement to our subreddit: \"Social media studio now works inside ChatGPT.\""
     }
   ]
 }
