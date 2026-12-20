@@ -18,7 +18,7 @@ Version **1.3.0** supports social media text, image, and video posting, thread c
 - Review the posting calendar and publication status.
 - Edit, reschedule, cancel, delete, or retry posts when requested.
 
-The posting endpoint exposes 78 tools: posting, post approvals, the team's notes on posts, Platform Sync, Auto-share, analytics, and the inbox and comments. Reddit and Google Business Profile posting are not supported in this connector release. Team management, account administration, AI generation, bulk deletion, and other product features are excluded. Post types include TEXT, IMAGE, MULTIPLE_IMAGES, VIDEO, REEL, STORY, and CAROUSEL where the destination supports them. File format, duration, dimensions, and platform limits still apply.
+The posting endpoint exposes 79 tools: posting, post approvals, the team's notes on posts, Platform Sync, Auto-share, analytics, and the inbox and comments. Reddit posting is not supported in this connector release. Team management, account administration, AI generation, bulk deletion, and other product features are excluded. Post types include TEXT, IMAGE, MULTIPLE_IMAGES, VIDEO, REEL, STORY, and CAROUSEL where the destination supports them. File format, duration, dimensions, and platform limits still apply.
 
 ## Image and video upload flow
 

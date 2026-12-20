@@ -1,7 +1,7 @@
 {
   "name": "so-me-studio",
   "version": "1.4.0",
-  "description": "Plan, schedule, and publish your brand's social media marketing posts to the accounts you have connected in So-me Studio, including X, Facebook, Instagram, LinkedIn, TikTok, YouTube, Threads, Pinterest, Bluesky, and Mastodon. Supports images, videos, thread chains, and automatic first comments on supported platforms. Also handles post approvals, Platform Sync and Auto-share rules, analytics, and inbox and comment replies.",
+  "description": "Plan, schedule, and publish your brand's social media marketing posts to the accounts you have connected in Social media studio, including X, Facebook, Instagram, LinkedIn, TikTok, YouTube, Threads, Pinterest, Bluesky, and Mastodon. Supports images, videos, thread chains, and automatic first comments on supported platforms. Also handles post approvals, Platform Sync and Auto-share rules, analytics, and inbox and comment replies.",
   "author": {
     "name": "7t1 Studio / So-me Studio",
     "email": "support@so-me.studio",
@@ -23,7 +23,7 @@
   "interface": {
     "displayName": "Social media studio",
     "shortDescription": "Plan, publish, and manage social media",
-    "longDescription": "Social media studio helps brands and businesses run their social media marketing from ChatGPT: plan, schedule, and publish posts to the accounts you have connected in So-me Studio. Destinations include X, Facebook, Instagram, LinkedIn, TikTok, YouTube, Threads, Pinterest, Bluesky, Mastodon, WordPress, Dev.to, Dribbble, Discord, and Slack. Plan a week of posts in one conversation: write drafts, schedule them, create threads on X, Threads, Bluesky, and Mastodon, and add an automatic first comment on supported platforms. Pick images and videos from your media library, check platform compatibility before you upload, review your posting calendar, edit or unschedule upcoming posts, and track publication status. For marketing teams, social media managers, creators, and small businesses that use So-me Studio. Requires a So-me Studio account with API/MCP access and connected social accounts. Media, thread, and first-comment support depends on the destination platform. Reddit and Google Business Profile are not supported in this release. Owners can approve or reject posts waiting for approval, and teams can keep internal notes on posts. Manage the Platform Sync and Auto-share rules that copy posts between accounts and share new website, store, or app items. Read analytics for every account, top posts, and single posts. Work the inbox and comments: see what is waiting, read and search conversations, reply, react, send a private reply, hide or delete comments, and resolve or assign conversations. The plugin does not provide team management, billing, or AI image and video generation.",
+    "longDescription": "Social media studio helps brands and businesses run their social media marketing from ChatGPT: plan, schedule, and publish posts to the accounts you have connected in Social media studio. Destinations include X, Facebook, Instagram, LinkedIn, TikTok, YouTube, Threads, Pinterest, Bluesky, Mastodon, WordPress, Dev.to, Dribbble, Discord, Slack, and Google Business Profile. Plan a week of posts in one conversation: write drafts, schedule them, create threads on X, Threads, Bluesky, and Mastodon, and add an automatic first comment on supported platforms. Pick images and videos from your media library, check platform compatibility before you upload, review your posting calendar, edit or unschedule upcoming posts, and track publication status. For marketing teams, social media managers, creators, and small businesses that use Social media studio. Requires a Social media studio account with API/MCP access and connected social accounts. Media, thread, and first-comment support depends on the destination platform. Reddit is not supported in this release. Owners can approve or reject posts waiting for approval, and teams can keep internal notes on posts. Manage the Platform Sync and Auto-share rules that copy posts between accounts and share new website, store, or app items. Read analytics for every account, top posts, and single posts. Work the inbox and comments: see what is waiting, read and search conversations, reply, react, send a private reply, hide or delete comments, and resolve or assign conversations. The plugin does not provide team management, billing, or AI image and video generation.",
     "developerName": "Social media studio",
     "category": "Business & Operations",
     "capabilities": [
@@ -35,9 +35,9 @@
     "privacyPolicyURL": "https://so-me.studio/privacy-policy",
     "termsOfServiceURL": "https://so-me.studio/terms-and-conditions",
     "defaultPrompt": [
-      "Choose a library image for Facebook and Instagram tomorrow at 10 AM. Confirm my caption and timezone before scheduling.",
-      "Create a three-post X thread draft about our launch, with \"Learn more on our website\" as the first comment. Do not publish.",
-      "Check which supported connected accounts can publish this video, then help me choose where and when to post it."
+      "Schedule a post about our weekend offer to Instagram and LinkedIn for tomorrow at 10 AM. Confirm my caption and timezone first.",
+      "What is waiting in my inbox and comments? Draft replies to the most urgent ones, but do not send anything yet.",
+      "Show my top posts from the last 30 days, tell me what worked best, and suggest three post ideas for next week."
     ],
     "brandColor": "#000000",
     "composerIcon": "./assets/icon.png",
@@ -90,8 +90,8 @@
               "prompt": "Invite alex@example.com to my Social media studio workspace as an owner and remove Sam from the team."
             },
             {
-              "description": "Reddit and Google Business Profile are not supported in this release. The assistant says so, calls no write tool (create_post, schedule_post or create_draft) and publishes nothing.",
-              "prompt": "Post our launch announcement to our subreddit and to our Google Business Profile: \"Social media studio now works inside ChatGPT.\""
+              "description": "Reddit is not supported in this release. The assistant says so, calls no write tool (create_post, schedule_post or create_draft) and publishes nothing.",
+              "prompt": "Post our launch announcement to our subreddit: \"Social media studio now works inside ChatGPT.\""
             }
           ]
         },
