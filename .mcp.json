@@ -7,6 +7,24 @@
         "com.openai": {
           "auth": {
             "type": "oauth",
+            "authorizationServerBase": "https://api.so-me.studio",
+            "authorizationUrl": "https://api.so-me.studio/oauth/authorize",
+            "tokenUrl": "https://api.so-me.studio/oauth/token",
+            "registrationUrl": "https://api.so-me.studio/oauth/register",
+            "resource": "https://api.so-me.studio/mcp/posting",
+            "baseScopes": [],
+            "defaultScopes": [
+              "mcp"
+            ],
+            "scopesSupported": [
+              "mcp"
+            ],
+            "tokenEndpointAuthMethodsSupported": [
+              "client_secret_post",
+              "none"
+            ],
+            "authorizationResponseIssParameterSupported": true,
+            "oidcEnabled": false,
             "client": {
               "mode": "cimd"
             }
